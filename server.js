@@ -25,6 +25,16 @@ app.use('/api/notes', upload.single('image'), notesRoutes);
 // Función de inicio mejorada
 async function startServer() {
   try {
+    console.log('--- Diagnóstico de inicio de servidor ---');
+    console.log(`Puerto del servidor: ${PORT}`);
+    console.log(`Entorno: ${process.env.NODE_ENV || 'development'}`);
+    console.log(`Variables de entorno de la DB:`);
+    console.log(`  DB_HOST: ${process.env.DB_HOST}`);
+    console.log(`  DB_USER: ${process.env.DB_USER}`);
+    console.log(`  DB_NAME: ${process.env.DB_NAME}`);
+    console.log(`  DB_PORT: ${process.env.DB_PORT}`);
+    console.log('------------------------------------------');
+    
     // 1. Probar conexión a la BD
     console.log('🔍 Probando conexión a la base de datos...');
     const isConnected = await testConnection();
