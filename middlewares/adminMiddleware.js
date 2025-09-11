@@ -1,8 +1,8 @@
 function adminMiddleware(req, res, next) {
-    if (req.user.role !== 'admin') {
-      return res.status(403).send('Acceso denegado. Se requiere rol de administrador.');
-    }
-    next();
+  if (!req.user || req.user.role !== 'admin') {
+      return res.status(403).json({ message: 'Acceso denegado. Se requiere rol de administrador.' });
   }
-  
-  module.exports = adminMiddleware;
+  next();
+}
+
+module.exports = adminMiddleware;

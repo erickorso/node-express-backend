@@ -1,5 +1,5 @@
 const express = require('express');
-const { createNote, getNotes, getPublicNotes, getPublicNotesByUser, approveNote, updateNote, deleteNote } = require('../controllers/notesController');
+const { createNote, getMyNotes, getPublicNotes, getPublicNotesByUser, updateNoteStatus, updateNote, deleteNote, getPendingNotes } = require('../controllers/notesController');
 const authenticateToken = require('../middlewares/authMiddleware');
 const adminMiddleware = require('../middlewares/adminMiddleware');
 
@@ -11,11 +11,12 @@ router.get('/public/:userId', getPublicNotesByUser);
 
 // Rutas protegidas (requieren autenticación)
 router.post('/', authenticateToken, createNote);
-router.get('/', authenticateToken, getNotes);
+router.get('/my', authenticateToken, getMyNotes);
 router.put('/:id', authenticateToken, updateNote);
 router.delete('/:id', authenticateToken, deleteNote);
 
-// Ruta protegida por admin (requiere autenticación y rol de admin)
-router.put('/approve/:id', authenticateToken, adminMiddleware, approveNote);
+// Rutas protegidas por admin (requieren autenticación y rol de admin)
+router.get('/admin/pending', authenticateToken, adminMiddleware, getPendingNotes);
+router.put('/status/:id', authenticateToken, adminMiddleware, updateNoteStatus);
 
 module.exports = router;
